@@ -1,0 +1,255 @@
+{
+  "evaluation": {
+    "days": 366,
+    "series": 240,
+    "outbreaks": 30,
+    "syndromes": [
+      "ili",
+      "gi",
+      "resp",
+      "rash",
+      "neuro",
+      "injury"
+    ],
+    "complete_threshold": 0.8
+  },
+  "classifier": {
+    "messages": 4595322,
+    "accuracy": 0.9816,
+    "per_syndrome": {
+      "ili": {
+        "precision": 0.9984,
+        "recall": 0.9976
+      },
+      "gi": {
+        "precision": 0.9972,
+        "recall": 0.9942
+      },
+      "resp": {
+        "precision": 0.9993,
+        "recall": 0.9994
+      },
+      "rash": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "neuro": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "injury": {
+        "precision": 0.9992,
+        "recall": 0.9163
+      },
+      "other": {
+        "precision": 0.969,
+        "recall": 0.9994
+      }
+    }
+  },
+  "reporting_delay": {
+    "same_day": 0.496,
+    "next_day": 0.402,
+    "over_3_days": 0.074,
+    "max_days": 17,
+    "resent_versions": 260553
+  },
+  "strategies": {
+    "final": {
+      "c1": {
+        "outbreaks_detected": "22/30",
+        "sensitivity": 0.733,
+        "median_days_to_detect": 3.0,
+        "false_alarms_per_100_series_weeks": 17.34,
+        "alarms_to_triage_per_day": 6.2
+      },
+      "c2": {
+        "outbreaks_detected": "27/30",
+        "sensitivity": 0.9,
+        "median_days_to_detect": 3.0,
+        "false_alarms_per_100_series_weeks": 17.71,
+        "alarms_to_triage_per_day": 6.5
+      },
+      "c3": {
+        "outbreaks_detected": "29/30",
+        "sensitivity": 0.967,
+        "median_days_to_detect": 2.0,
+        "false_alarms_per_100_series_weeks": 62.78,
+        "alarms_to_triage_per_day": 22.7
+      },
+      "farrington": {
+        "outbreaks_detected": "16/30",
+        "sensitivity": 0.533,
+        "median_days_to_detect": 5.5,
+        "false_alarms_per_100_series_weeks": 3.34,
+        "alarms_to_triage_per_day": 2.0
+      }
+    },
+    "as_of": {
+      "c1": {
+        "outbreaks_detected": "15/30",
+        "sensitivity": 0.5,
+        "median_days_to_detect": 3.0,
+        "false_alarms_per_100_series_weeks": 7.07,
+        "alarms_to_triage_per_day": 2.5
+      },
+      "c2": {
+        "outbreaks_detected": "13/30",
+        "sensitivity": 0.433,
+        "median_days_to_detect": 2.0,
+        "false_alarms_per_100_series_weeks": 6.57,
+        "alarms_to_triage_per_day": 2.4
+      },
+      "c3": {
+        "outbreaks_detected": "29/30",
+        "sensitivity": 0.967,
+        "median_days_to_detect": 3.0,
+        "false_alarms_per_100_series_weeks": 40.82,
+        "alarms_to_triage_per_day": 14.8
+      },
+      "farrington": {
+        "outbreaks_detected": "14/30",
+        "sensitivity": 0.467,
+        "median_days_to_detect": 6.0,
+        "false_alarms_per_100_series_weeks": 1.16,
+        "alarms_to_triage_per_day": 0.8
+      }
+    },
+    "as_of_complete": {
+      "c1": {
+        "outbreaks_detected": "16/30",
+        "sensitivity": 0.533,
+        "median_days_to_detect": 3.0,
+        "false_alarms_per_100_series_weeks": 10.26,
+        "alarms_to_triage_per_day": 3.6
+      },
+      "c2": {
+        "outbreaks_detected": "16/30",
+        "sensitivity": 0.533,
+        "median_days_to_detect": 2.5,
+        "false_alarms_per_100_series_weeks": 9.78,
+        "alarms_to_triage_per_day": 3.5
+      },
+      "c3": {
+        "outbreaks_detected": "21/30",
+        "sensitivity": 0.7,
+        "median_days_to_detect": 2.0,
+        "false_alarms_per_100_series_weeks": 32.81,
+        "alarms_to_triage_per_day": 11.8
+      },
+      "farrington": {
+        "outbreaks_detected": "9/30",
+        "sensitivity": 0.3,
+        "median_days_to_detect": 6.0,
+        "false_alarms_per_100_series_weeks": 1.35,
+        "alarms_to_triage_per_day": 0.8
+      }
+    },
+    "nowcast": {
+      "c1": {
+        "outbreaks_detected": "24/30",
+        "sensitivity": 0.8,
+        "median_days_to_detect": 3.0,
+        "false_alarms_per_100_series_weeks": 19.15,
+        "alarms_to_triage_per_day": 6.9
+      },
+      "c2": {
+        "outbreaks_detected": "27/30",
+        "sensitivity": 0.9,
+        "median_days_to_detect": 4.0,
+        "false_alarms_per_100_series_weeks": 19.89,
+        "alarms_to_triage_per_day": 7.3
+      },
+      "c3": {
+        "outbreaks_detected": "29/30",
+        "sensitivity": 0.967,
+        "median_days_to_detect": 2.0,
+        "false_alarms_per_100_series_weeks": 63.58,
+        "alarms_to_triage_per_day": 23.1
+      },
+      "farrington": {
+        "outbreaks_detected": "16/30",
+        "sensitivity": 0.533,
+        "median_days_to_detect": 5.5,
+        "false_alarms_per_100_series_weeks": 3.63,
+        "alarms_to_triage_per_day": 2.1
+      }
+    }
+  },
+  "pipeline_parity": {
+    "checked": true,
+    "as_of": "2023-07-06",
+    "cells": 275946,
+    "mismatched_cells": 0,
+    "delay_curve_max_abs_diff": 1e-06
+  },
+  "by_outbreak_size": {
+    "final": {
+      "c1": {
+        "small": "7/9",
+        "medium": "13/19",
+        "large": "2/2"
+      },
+      "c2": {
+        "small": "8/9",
+        "medium": "17/19",
+        "large": "2/2"
+      },
+      "c3": {
+        "small": "9/9",
+        "medium": "18/19",
+        "large": "2/2"
+      },
+      "farrington": {
+        "small": "4/9",
+        "medium": "10/19",
+        "large": "2/2"
+      }
+    },
+    "as_of_complete": {
+      "c1": {
+        "small": "5/9",
+        "medium": "10/19",
+        "large": "1/2"
+      },
+      "c2": {
+        "small": "5/9",
+        "medium": "10/19",
+        "large": "1/2"
+      },
+      "c3": {
+        "small": "7/9",
+        "medium": "13/19",
+        "large": "1/2"
+      },
+      "farrington": {
+        "small": "2/9",
+        "medium": "6/19",
+        "large": "1/2"
+      }
+    },
+    "nowcast": {
+      "c1": {
+        "small": "7/9",
+        "medium": "15/19",
+        "large": "2/2"
+      },
+      "c2": {
+        "small": "9/9",
+        "medium": "16/19",
+        "large": "2/2"
+      },
+      "c3": {
+        "small": "9/9",
+        "medium": "18/19",
+        "large": "2/2"
+      },
+      "farrington": {
+        "small": "4/9",
+        "medium": "10/19",
+        "large": "2/2"
+      }
+    }
+  },
+  "bench_seconds": 751.8
+}
