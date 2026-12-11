@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: stg_ed_visits
+    description: Latest received version of each ED visit (as of the run's Iceberg snapshot).
+    columns:
+      - name: visit_id
+        data_tests: [unique, not_null]
+      - name: facility_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: { to: ref('dim_facility'), field: facility_id }
+      - name: received_date
+        data_tests:
+          - not_null
+          - expression_is_true:
+              arguments:
+                expression: "received_date >= visit_date"
+      - name: chief_complaint
+        data_tests: [not_null]
+
+  - name: int_visits_classified
+    columns:
+      - name: visit_id
+        data_tests: [unique, not_null]
+      - name: syndrome
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [ili, gi, resp, rash, neuro, injury, other]
+
+  - name: fct_daily_syndrome_counts
+    description: Visits per facility, visit date and syndrome, as known on the run date.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [visit_date, facility_id, syndrome]
+
+  - name: fct_facility_completeness
+    columns:
+      - name: completeness
+        description: visits received / expected for that weekday; null while the facility has no baseline.
+
+  - name: fct_reporting_delay
+    description: Per facility and visit weekday, the cumulative share of visits whose first message arrived within `lag` days.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [facility_id, dow, lag]
+    columns:
+      - name: share_received
+        data_tests:
+          - expression_is_true:
+              arguments:
+                expression: "share_received between 0 and 1"
+
+  - name: dim_facility
+    columns:
+      - name: facility_id
+        data_tests: [unique, not_null]
+      - name: reporting_pattern
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [realtime, nightly, weekly]
