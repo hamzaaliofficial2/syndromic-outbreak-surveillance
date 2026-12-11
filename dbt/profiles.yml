@@ -1,0 +1,11 @@
+syndromic:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('SYNDROMIC_DUCKDB', '../data/syndromic.duckdb') }}"
+      extensions: [iceberg]
+      threads: 4
+      plugins:
+        - module: syndromic.dbt_plugin
+          alias: syndromic

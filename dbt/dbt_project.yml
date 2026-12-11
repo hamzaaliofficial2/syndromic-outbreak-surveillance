@@ -1,0 +1,23 @@
+name: syndromic
+version: "1.0.0"
+config-version: 2
+profile: syndromic
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+target-path: target
+clean-targets: [target, dbt_packages]
+
+vars:
+  # set by the pipeline for each daily run
+  as_of: "2023-06-30"
+  iceberg_metadata: ""
+  snapshot_id: 0
+
+models:
+  syndromic:
+    staging: { +materialized: incremental }
+    intermediate: { +materialized: incremental }
+    marts: { +materialized: table }
