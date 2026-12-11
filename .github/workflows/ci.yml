@@ -1,0 +1,19 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+      - run: uv venv -p 3.12 .venv && uv pip install -p .venv/bin/python -e ".[dev]"
+      - run: .venv/bin/ruff check src tests dags
+      - run: .venv/bin/python -m pytest
+      # the dbt project compiles (models, tests, plugin import) without any data
+      - run: cd dbt && ../.venv/bin/dbt parse --profiles-dir . --project-dir .
+        env:
+          SYNDROMIC_DUCKDB: /tmp/ci.duckdb
